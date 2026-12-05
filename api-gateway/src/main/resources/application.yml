@@ -34,6 +34,22 @@ spring:
           uri: lb://ms-ordenes
           predicates:
             - Path=/api/ordenes/**
+        - id: ms-contacto
+          uri: lb://ms-contacto
+          predicates:
+            - Path=/api/contacto/**
+        - id: ms-blog
+          uri: lb://ms-blog
+          predicates:
+            - Path=/api/blog/**
+        - id: ms-imagenes
+          uri: lb://ms-imagenes
+          predicates:
+            - Path=/api/imagenes,/api/imagenes/**
+        - id: ms-carrito
+          uri: lb://ms-carrito
+          predicates:
+            - Path=/api/carrito,/api/carrito/**
         # Documentación OpenAPI de cada microservicio, para el Swagger unificado
         - id: docs-ms-usuarios
           uri: lb://ms-usuarios
@@ -53,6 +69,30 @@ spring:
             - Path=/docs/ms-ordenes
           filters:
             - RewritePath=/docs/ms-ordenes, /v3/api-docs
+        - id: docs-ms-contacto
+          uri: lb://ms-contacto
+          predicates:
+            - Path=/docs/ms-contacto
+          filters:
+            - RewritePath=/docs/ms-contacto, /v3/api-docs
+        - id: docs-ms-blog
+          uri: lb://ms-blog
+          predicates:
+            - Path=/docs/ms-blog
+          filters:
+            - RewritePath=/docs/ms-blog, /v3/api-docs
+        - id: docs-ms-imagenes
+          uri: lb://ms-imagenes
+          predicates:
+            - Path=/docs/ms-imagenes
+          filters:
+            - RewritePath=/docs/ms-imagenes, /v3/api-docs
+        - id: docs-ms-carrito
+          uri: lb://ms-carrito
+          predicates:
+            - Path=/docs/ms-carrito
+          filters:
+            - RewritePath=/docs/ms-carrito, /v3/api-docs
     loadbalancer:
       cache:
         ttl: 5s
@@ -78,4 +118,12 @@ springdoc:
         url: /docs/ms-productos
       - name: ms-ordenes
         url: /docs/ms-ordenes
+      - name: ms-contacto
+        url: /docs/ms-contacto
+      - name: ms-blog
+        url: /docs/ms-blog
+      - name: ms-imagenes
+        url: /docs/ms-imagenes
+      - name: ms-carrito
+        url: /docs/ms-carrito
     urls-primary-name: ms-usuarios
