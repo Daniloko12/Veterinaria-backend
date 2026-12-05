@@ -7,3 +7,6 @@ target/
 .classpath
 *.log
 .secreto-jwt
+# Datos y registros de los servidores MySQL locales (bases-de-datos/iniciar-bases.bat)
+bases-de-datos/datos/
+bases-de-datos/logs/
