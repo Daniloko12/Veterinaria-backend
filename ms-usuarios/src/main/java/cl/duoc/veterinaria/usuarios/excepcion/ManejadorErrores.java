@@ -3,9 +3,11 @@ package cl.duoc.veterinaria.usuarios.excepcion;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.transaction.CannotCreateTransactionException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -48,6 +50,17 @@ public class ManejadorErrores {
     @ExceptionHandler(ConflictoException.class)
     public ResponseEntity<ErrorRespuesta> conflicto(ConflictoException ex) {
         return responder(HttpStatus.CONFLICT, ex.getMessage(), ex.getErrores());
+    }
+
+    /**
+     * La base de datos de este microservicio no responde (su servidor MySQL está apagado o caído).
+     * Solo falla este microservicio: los demás tienen su propia base y siguen funcionando.
+     */
+    @ExceptionHandler({CannotCreateTransactionException.class, DataAccessResourceFailureException.class})
+    public ResponseEntity<ErrorRespuesta> baseDeDatosNoDisponible(RuntimeException ex) {
+        return responder(HttpStatus.SERVICE_UNAVAILABLE,
+                "La base de datos de usuarios no está disponible en este momento. Intenta nuevamente en unos segundos.",
+                Map.of());
     }
 
     private ResponseEntity<ErrorRespuesta> responder(HttpStatus estado, String mensaje, Map<String, String> errores) {

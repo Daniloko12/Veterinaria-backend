@@ -18,7 +18,7 @@ import io.jsonwebtoken.security.Keys;
 /**
  * Crea y valida los tokens JWT.
  * El token de acceso dura pocos minutos y lleva el id, el correo y el rol del usuario.
- * Se firma con HMAC-SHA256 usando una clave secreta que comparten los 3 microservicios,
+ * Se firma con HMAC-SHA256 usando una clave secreta que comparten todos los microservicios,
  * así cada uno puede verificar el token sin consultar a ms-usuarios.
  */
 @Service
