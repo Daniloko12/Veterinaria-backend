@@ -38,12 +38,13 @@ public class ProductoController {
     }
 
     @GetMapping
-    @Operation(summary = "Listar productos", description = "Filtros opcionales: categoría, texto y solo ofertas")
+    @Operation(summary = "Listar productos", description = "Filtros opcionales: categoría, texto, solo ofertas y lista de ids")
     public List<ProductoResponse> listar(
             @Parameter(description = "Id de la categoría") @RequestParam(required = false) Long categoriaId,
             @Parameter(description = "Texto a buscar en nombre, descripción o código") @RequestParam(required = false) String buscar,
-            @Parameter(description = "true = solo productos con descuento") @RequestParam(required = false) Boolean ofertas) {
-        return productoService.listar(categoriaId, buscar, ofertas);
+            @Parameter(description = "true = solo productos con descuento") @RequestParam(required = false) Boolean ofertas,
+            @Parameter(description = "Ids separados por coma, por ejemplo 1,4,7") @RequestParam(required = false) List<Long> ids) {
+        return productoService.listar(categoriaId, buscar, ofertas, ids);
     }
 
     @GetMapping("/criticos")
@@ -61,7 +62,7 @@ public class ProductoController {
 
     @PostMapping
     @SecurityRequirement(name = "bearerAuth")
-    @Operation(summary = "Crear producto", description = "409 si el código ya existe; 404 si la categoría no existe")
+    @Operation(summary = "Crear producto", description = "409 si el código ya existe; 404 si la categoría no existe; 400 si la imagen no existe en ms-imagenes (súbela antes con POST /api/imagenes)")
     public ResponseEntity<ProductoResponse> crear(@Valid @RequestBody ProductoRequest datos) {
         return ResponseEntity.status(HttpStatus.CREATED).body(productoService.crear(datos));
     }

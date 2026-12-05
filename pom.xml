@@ -3,7 +3,10 @@
   Proyecto padre de la Veterinaria San Marcos.
   - eureka-server: registro de servicios (Eureka), puerto 8761
   - api-gateway:   única puerta de entrada para el frontend, puerto 8080
-  - ms-usuarios, ms-productos, ms-ordenes: microservicios con su propia base de datos MySQL
+  - 7 microservicios, cada uno con su propia base de datos en su propio servidor MySQL
+    y con sus tablas versionadas con Flyway (ver bases-de-datos/README.md):
+      ms-usuarios  (8081)  ms-productos (8082)  ms-ordenes (8083)  ms-contacto (8084)
+      ms-blog      (8085)  ms-imagenes  (8086)  ms-carrito (8087)
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -29,6 +32,8 @@
         <module>api-gateway</module>
         <module>ms-usuarios</module>
         <module>ms-productos</module>
+        <module>ms-ordenes</module>
+        <module>ms-imagenes</module>
     </modules>
 
     <properties>

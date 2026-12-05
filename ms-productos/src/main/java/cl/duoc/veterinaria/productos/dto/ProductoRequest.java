@@ -47,7 +47,8 @@ public record ProductoRequest(
         @NotNull(message = "Seleccione una categoría")
         Long categoriaId,
 
-        @Schema(example = "/img/placeholder-juguetes.svg")
+        @Schema(example = "/api/imagenes/jug-002-pelota-goma.webp", description = "URL que entrega POST /api/imagenes (ms-imagenes)")
         @NotBlank(message = "Seleccione una imagen")
+        @Size(max = 500, message = "La URL de la imagen no puede superar 500 caracteres")
         String imagen) {
 }

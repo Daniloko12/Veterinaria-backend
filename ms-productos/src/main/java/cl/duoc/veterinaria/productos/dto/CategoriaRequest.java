@@ -15,7 +15,8 @@ public record CategoriaRequest(
         @Size(max = 200, message = "La descripción no puede superar 200 caracteres")
         String descripcion,
 
-        @Schema(example = "/img/placeholder-alimentos.svg")
+        @Schema(example = "/api/imagenes/ali-001-alimento-perro.webp", description = "URL que entrega POST /api/imagenes (ms-imagenes)")
         @NotBlank(message = "Seleccione una imagen")
+        @Size(max = 500, message = "La URL de la imagen no puede superar 500 caracteres")
         String imagen) {
 }

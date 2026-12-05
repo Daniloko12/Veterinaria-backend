@@ -23,10 +23,12 @@ public class CategoriaService {
 
     private final CategoriaRepository categorias;
     private final ProductoRepository productos;
+    private final ImagenesClient imagenes;
 
-    public CategoriaService(CategoriaRepository categorias, ProductoRepository productos) {
+    public CategoriaService(CategoriaRepository categorias, ProductoRepository productos, ImagenesClient imagenes) {
         this.categorias = categorias;
         this.productos = productos;
+        this.imagenes = imagenes;
     }
 
     @Transactional(readOnly = true)
@@ -44,7 +46,8 @@ public class CategoriaService {
         if (categorias.existsByNombreIgnoreCase(datos.nombre().trim())) {
             throw new ConflictoException("nombre", "Ya existe una categoría con ese nombre");
         }
-        Categoria nueva = new Categoria(datos.nombre().trim(), datos.descripcion().trim(), datos.imagen());
+        String imagen = imagenes.validar("imagen", datos.imagen());
+        Categoria nueva = new Categoria(datos.nombre().trim(), datos.descripcion().trim(), imagen);
         return aRespuesta(categorias.save(nueva));
     }
 
@@ -54,9 +57,12 @@ public class CategoriaService {
         if (categorias.existsByNombreIgnoreCaseAndIdNot(datos.nombre().trim(), id)) {
             throw new ConflictoException("nombre", "Ya existe una categoría con ese nombre");
         }
+        // Solo se revisa la imagen si cambió (así se puede editar aunque ms-imagenes esté caído)
+        String imagen = datos.imagen().trim().equals(categoria.getImagen())
+                ? categoria.getImagen() : imagenes.validar("imagen", datos.imagen());
         categoria.setNombre(datos.nombre().trim());
         categoria.setDescripcion(datos.descripcion().trim());
-        categoria.setImagen(datos.imagen());
+        categoria.setImagen(imagen);
         return aRespuesta(categorias.save(categoria));
     }
 

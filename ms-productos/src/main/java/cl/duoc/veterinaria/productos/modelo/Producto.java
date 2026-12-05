@@ -49,7 +49,7 @@ public class Producto {
     @JoinColumn(name = "categoria_id")
     private Categoria categoria;
 
-    @Column(nullable = false, length = 200)
+    @Column(nullable = false, length = 500)
     private String imagen;
 
     /** Precio que paga el cliente: aplica el descuento y redondea al peso */

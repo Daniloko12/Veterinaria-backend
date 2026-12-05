@@ -22,7 +22,7 @@ public class Categoria {
     @Column(nullable = false, length = 200)
     private String descripcion;
 
-    @Column(nullable = false, length = 200)
+    @Column(nullable = false, length = 500)
     private String imagen;
 
     public Categoria() {

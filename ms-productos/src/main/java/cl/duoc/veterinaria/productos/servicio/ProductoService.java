@@ -31,17 +31,23 @@ public class ProductoService {
 
     private final ProductoRepository productos;
     private final CategoriaService categoriaService;
+    private final ImagenesClient imagenes;
 
-    public ProductoService(ProductoRepository productos, CategoriaService categoriaService) {
+    public ProductoService(ProductoRepository productos, CategoriaService categoriaService, ImagenesClient imagenes) {
         this.productos = productos;
         this.categoriaService = categoriaService;
+        this.imagenes = imagenes;
     }
 
-    /** Lista con filtros opcionales: categoría, texto (nombre, descripción o código) y solo ofertas */
+    /**
+     * Lista con filtros opcionales: categoría, texto (nombre, descripción o código), solo ofertas
+     * y una lista de ids (la usa ms-carrito para pedir varios productos en una sola llamada).
+     */
     @Transactional(readOnly = true)
-    public List<ProductoResponse> listar(Long categoriaId, String buscar, Boolean soloOfertas) {
+    public List<ProductoResponse> listar(Long categoriaId, String buscar, Boolean soloOfertas, List<Long> ids) {
         String texto = normalizar(buscar);
         return productos.findAll(Sort.by("id")).stream()
+                .filter(p -> ids == null || ids.isEmpty() || ids.contains(p.getId()))
                 .filter(p -> categoriaId == null || p.getCategoria().getId().equals(categoriaId))
                 .filter(p -> !Boolean.TRUE.equals(soloOfertas) || p.getDescuento() > 0)
                 .filter(p -> texto.isEmpty()
@@ -70,6 +76,7 @@ public class ProductoService {
         }
         Producto producto = new Producto();
         copiarDatos(datos, producto);
+        producto.setImagen(imagenes.validar("imagen", datos.imagen()));
         return ProductoResponse.desde(productos.save(producto));
     }
 
@@ -80,7 +87,11 @@ public class ProductoService {
         if (productos.existsByCodigoIgnoreCaseAndIdNot(codigo, id)) {
             throw new ConflictoException("codigo", "Ya existe un producto con ese código");
         }
+        // Solo se revisa la imagen si cambió (así se puede editar aunque ms-imagenes esté caído)
+        String imagen = datos.imagen().trim().equals(producto.getImagen())
+                ? producto.getImagen() : imagenes.validar("imagen", datos.imagen());
         copiarDatos(datos, producto);
+        producto.setImagen(imagen);
         return ProductoResponse.desde(productos.save(producto));
     }
 
@@ -131,7 +142,6 @@ public class ProductoService {
         producto.setStock(datos.stock());
         producto.setStockCritico(datos.stockCritico());
         producto.setCategoria(categoriaService.buscar(datos.categoriaId()));
-        producto.setImagen(datos.imagen());
     }
 
     /** Quita tildes y pasa a minúsculas para comparar textos (igual que el filtro del frontend) */
