@@ -10,7 +10,7 @@ import jakarta.validation.constraints.Size;
 public record ProductoRequest(
         @Schema(example = "JUG-003")
         @NotBlank(message = "El código es obligatorio")
-        @Size(max = 20, message = "El código no puede superar 20 caracteres")
+        @Size(min = 3, max = 20, message = "El código debe tener entre 3 y 20 caracteres")
         String codigo,
 
         @Schema(example = "Rascador para gatos")
