@@ -33,6 +33,7 @@
         <module>ms-usuarios</module>
         <module>ms-productos</module>
         <module>ms-ordenes</module>
+        <module>ms-contacto</module>
         <module>ms-imagenes</module>
     </modules>
 
