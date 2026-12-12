@@ -34,7 +34,9 @@
         <module>ms-productos</module>
         <module>ms-ordenes</module>
         <module>ms-contacto</module>
+        <module>ms-blog</module>
         <module>ms-imagenes</module>
+        <module>ms-carrito</module>
     </modules>
 
     <properties>
