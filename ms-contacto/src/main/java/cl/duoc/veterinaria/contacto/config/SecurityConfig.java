@@ -25,6 +25,7 @@ import cl.duoc.veterinaria.contacto.seguridad.RespuestasSeguridad;
  * Reglas de acceso del contacto:
  * - Cualquiera (incluso sin cuenta) puede escribir desde la página Contacto.
  * - Ver la bandeja completa: ADMINISTRADOR y RECEPCIONISTA.
+ * - Cerrar (dar por resuelta) o reabrir una conversación: ADMINISTRADOR y RECEPCIONISTA.
  * - Eliminar una conversación: solo ADMINISTRADOR.
  * - Lo demás requiere sesión; el servicio revisa que el cliente solo vea sus conversaciones.
  */
@@ -44,6 +45,7 @@ public class SecurityConfig {
                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**", "/error").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/contacto/conversaciones").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/contacto/conversaciones").hasAnyRole(ADMIN, RECEPCION)
+                .requestMatchers(HttpMethod.PATCH, "/api/contacto/conversaciones/*/estado").hasAnyRole(ADMIN, RECEPCION)
                 .requestMatchers(HttpMethod.DELETE, "/api/contacto/conversaciones/*").hasRole(ADMIN)
                 .anyRequest().authenticated())
             .exceptionHandling(errores -> errores

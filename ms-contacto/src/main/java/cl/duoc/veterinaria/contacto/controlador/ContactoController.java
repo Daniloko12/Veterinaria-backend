@@ -88,7 +88,7 @@ public class ContactoController {
 
     @PatchMapping("/conversaciones/{id}/estado")
     @SecurityRequirement(name = "bearerAuth")
-    @Operation(summary = "Cerrar o reabrir", description = "Estado: \"cerrada\" o \"abierta\"")
+    @Operation(summary = "Cerrar o reabrir", description = "Solo administrador o recepcionista. Estado: \"cerrada\" o \"abierta\"")
     public ConversacionResponse cambiarEstado(@PathVariable Long id, @Valid @RequestBody EstadoRequest datos,
                                               @AuthenticationPrincipal UsuarioAutenticado usuario) {
         return contactoService.cambiarEstado(id, datos.estado(), usuario);
